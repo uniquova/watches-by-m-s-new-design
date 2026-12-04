@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -1728,7 +1728,7 @@ window.goToCollection=function(){
   applyRoute();
 })();
 
-/* Dark / Light toggle — session-only, follows the device setting until tapped */
+/* Dark / Light toggle — light by default (data-theme="light" on <html>); the toggle switches to dark for the session */
 (function(){
   var btn=document.getElementById("themeToggle"); if(!btn) return;
   var root=document.documentElement;
