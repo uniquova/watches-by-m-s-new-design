@@ -1,0 +1,23 @@
+name: Rename new design file to index.html
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Replace index.html with the new design
+        run: |
+          set -e
+          git config user.name "uniquova"
+          git config user.email "uniquova@users.noreply.github.com"
+          git checkout 661b829 -- watches-by-m-s-new-design.html
+          test "$(stat -c%s watches-by-m-s-new-design.html)" -gt 10000000
+          git rm -q index.html temp-rename-test.html
+          git mv watches-by-m-s-new-design.html index.html
+          git commit -m "Rename new design file to index.html"
+          git push
